@@ -1,62 +1,288 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <title>Baby shark</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.staticfile.org/foundation/5.5.3/css/foundation.min.css">
-  <script src="https://cdn.staticfile.org/jquery/2.1.1/jquery.min.js"></script>
-  <script src="https://cdn.staticfile.org/foundation/5.5.3/js/foundation.min.js"></script>
-  <script src="https://cdn.staticfile.org/foundation/5.5.3/js/vendor/modernizr.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>幸运刮刮乐 · 网页版即开彩票</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <!-- 全屏粒子层（金属刮屑与中奖彩带） -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-<div data-magellan-expedition="fixed">
-<nav class="top-bar" data-topbar>
-  <ul class="title-area">
-    <li class="name">
-      <h1><a href="#">Baby shark</a></h1>
-    </li>
-    <!-- Collapsible Button on small screens: remove the .menu-icon class to get rid of icon. 
-    Remove the "Menu" text if you only want to show the icon -->
-    <li class="toggle-topbar menu-icon"><a href="#"><span>Menu</span></a></li>
-  </ul>
+  <div class="app-shell">
+    <!-- 顶部导航与钱包栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-coin" aria-hidden="true">¥</div>
+        <div class="brand-text">
+          <h1>幸运刮刮乐</h1>
+          <p>LUCKY SCRATCH STUDIO</p>
+        </div>
+      </div>
 
-  <section class="top-bar-section">
-    <ul class="left">
-      <li data-magellan-arrival="page1"><a href="#page1">VVVIP Black Card</a></li>
-      <li data-magellan-arrival="page2"><a href="#page2">余额</a></li>
-    </ul>
-  </section>
-</nav>
-</div>
+      <div class="topbar-actions">
+        <div class="wallet-pill" title="鲨鲨银行账户当前可用余额">
+          <span class="wallet-label">账户余额</span>
+          <strong id="balance-display" class="wallet-value">¥2,000,000.00</strong>
+          <button id="btn-refill" class="btn-refill" type="button" title="领取免费游戏币">
+            + 领币
+          </button>
+        </div>
 
-<div style="padding:20px;height:1500px;">
-  <h3>鲨鲨银行欢迎您！</h3>
-  <p>向下滚动页面查看您的账户详情。</p>
+        <nav class="nav-pills" aria-label="功能菜单">
+          <a id="btn-my-account" class="nav-btn btn-account" href="account.html">🦈 我的账号</a>
+          <button id="btn-open-diy" class="nav-btn" type="button">🎨 自定义刮刮乐</button>
+          <button id="btn-open-history" class="nav-btn" type="button">📜 战绩</button>
+          <button id="btn-open-rules" class="nav-btn" type="button">❓ 玩法</button>
+          <button id="btn-toggle-mute" class="nav-btn icon-only" type="button" aria-label="切换音效" title="切换音效">
+            🔊
+          </button>
+        </nav>
+      </div>
+    </header>
 
-<div style="height:200px;background-color:#1abc9c;color:white;">
-  <h3 data-magellan-destination="page1">Your VVVIP Card</h3>
-  <a name="page1"></a>
-  <p>待激活，请联系网点银行业务员。</p>
-  
-    <img src="visa.png" alt="Paris" width="80" height="60">
-    <a href="https://griffin-mx.github.io/scratch.html" class="btn btn-primary">鲨鲨刮刮乐</a>
-  
-</div>
+    <!-- 主内容区 -->
+    <main class="workspace">
+      <!-- 左侧：选票柜台 & 工具栏 -->
+      <aside class="sidebar">
+        <section class="panel shop-panel">
+          <div class="panel-head">
+            <h2>🎟️ 选择票种</h2>
+            <span class="panel-tip">点击购买并出票</span>
+          </div>
+          <div id="ticket-shop" class="ticket-shop" role="list">
+            <!-- 由 app.js 动态渲染票种卡片 -->
+          </div>
+        </section>
 
-<h3 data-magellan-destination="page2">余额</h3>
-<a name="page2"></a>
-<p>持卡人：<b>夏*斯</b>   当前可用金额：<br>￥ 999,999,999,999,999,999.99</p>
-	<p>待还款金额：￥ 0.00</p>
-</div>
+        <section class="panel control-panel">
+          <div class="panel-head">
+            <h2>🪙 刮奖工具</h2>
+            <span id="scratch-progress-text" class="progress-badge">已刮 0%</span>
+          </div>
 
-<!-- 初始化 Foundation JS -->
-<script>
-$(document).ready(function() {
-    $(document).foundation();
-})
-</script>
+          <div class="progress-track" aria-hidden="true">
+            <div id="scratch-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
 
+          <div class="brush-row">
+            <span class="brush-label">硬币笔触</span>
+            <div class="brush-group" role="group" aria-label="笔触大小">
+              <button class="brush-btn" data-radius="14" type="button">细</button>
+              <button class="brush-btn active" data-radius="22" type="button">中</button>
+              <button class="brush-btn" data-radius="32" type="button">粗</button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="btn-reveal-all" class="btn btn-secondary" type="button">✨ 一键全刮</button>
+            <button id="btn-buy-again" class="btn btn-primary" type="button">🎫 再来一张</button>
+          </div>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="panel-head">
+            <h2>📊 我的统计</h2>
+            <button id="btn-reset-data" class="text-link" type="button">重置</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span>已刮张数</span>
+              <strong id="stat-total-cards">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>中奖次数</span>
+              <strong id="stat-win-cards">0</strong>
+            </div>
+            <div class="stat-item">
+              <span>累计中奖</span>
+              <strong id="stat-total-won">¥0</strong>
+            </div>
+            <div class="stat-item">
+              <span>最高单张</span>
+              <strong id="stat-best-win">¥0</strong>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 右侧/中央：刮刮乐票面舞台 -->
+      <section class="stage">
+        <div id="ticket-card" class="ticket-card theme-crimson">
+          <!-- 票面头部 -->
+          <div class="ticket-header">
+            <div class="ticket-title-wrap">
+              <span id="ticket-badge" class="ticket-badge">经典热销</span>
+              <h2 id="ticket-title" class="ticket-title">好运十倍</h2>
+              <p id="ticket-subtitle" class="ticket-subtitle">
+                中奖号码与我的号码一致即中对应奖金，出现「💰」直接翻倍！
+              </p>
+            </div>
+            <div class="ticket-meta">
+              <div class="ticket-price-tag">
+                <small>面值</small>
+                <strong id="ticket-price">¥10</strong>
+              </div>
+              <div id="ticket-serial" class="ticket-serial">NO. 000001</div>
+            </div>
+          </div>
+
+          <!-- 标准彩票双区内容 -->
+          <div id="standard-ticket-body" class="ticket-body">
+            <!-- 区域一：中奖号码 -->
+            <div class="scratch-zone zone-winning">
+              <div class="zone-header">
+                <span class="zone-title">🎯 中奖号码</span>
+                <span id="win-zone-status" class="zone-status">未刮开</span>
+              </div>
+              <div class="scratch-box scratch-box-win">
+                <div id="winning-numbers" class="winning-numbers-grid">
+                  <!-- 动态生成中奖号码 -->
+                </div>
+                <canvas id="canvas-win" class="scratch-canvas" aria-label="中奖号码刮奖区"></canvas>
+              </div>
+            </div>
+
+            <!-- 区域二：我的号码 -->
+            <div class="scratch-zone zone-play">
+              <div class="zone-header">
+                <span class="zone-title">🍀 我的号码（刮开核对奖金）</span>
+                <span id="play-zone-status" class="zone-status">未刮开</span>
+              </div>
+              <div class="scratch-box scratch-box-play">
+                <div id="play-cells" class="play-cells-grid">
+                  <!-- 动态生成我的号码格子 -->
+                </div>
+                <canvas id="canvas-play" class="scratch-canvas" aria-label="我的号码刮奖区"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- DIY 自定义单区内容 -->
+          <div id="diy-ticket-body" class="ticket-body hidden">
+            <div class="scratch-zone zone-diy">
+              <div class="zone-header">
+                <span class="zone-title">🎁 惊喜刮奖区</span>
+                <span id="diy-zone-status" class="zone-status">未刮开</span>
+              </div>
+              <div class="scratch-box scratch-box-diy">
+                <div id="diy-reveal-content" class="diy-reveal-content">
+                  <div class="diy-emoji">🎉</div>
+                  <div id="diy-prize-text" class="diy-prize-text">奶茶一杯 🧋</div>
+                  <div id="diy-note-text" class="diy-note-text">祝你今天心情超好！</div>
+                </div>
+                <canvas id="canvas-diy" class="scratch-canvas" aria-label="自定义惊喜刮奖区"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 票面底部结算横幅 -->
+          <div id="ticket-result-bar" class="ticket-result-bar state-idle">
+            <div id="result-message" class="result-message">
+              按住鼠标左键或手指滑动涂层即可刮奖 👆
+            </div>
+            <button id="btn-stage-next" class="btn-stage-next hidden" type="button">
+              再刮一张 →
+            </button>
+          </div>
+        </div>
+
+        <p class="stage-footnote">
+          提示：所有金额均为本地娱乐虚拟币，无真实资金交易；当任意区域刮开超过 66% 时将自动完全揭晓。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗：玩法与概率说明 -->
+  <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rules-title">❓ 玩法说明与票种介绍</h3>
+        <button class="modal-close" data-close="modal-rules" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body rules-content">
+        <div class="rule-block">
+          <h4>1. 基本玩法</h4>
+          <p>选择票种购买出票后，用鼠标或手指在<strong>「中奖号码」</strong>与<strong>「我的号码」</strong>两个银色涂层上连续滑动刮开。单张票面任意格子中的号码与「中奖号码」一致，即可赢得该格子下方对应的奖金，多中可累加！</p>
+        </div>
+        <div class="rule-block">
+          <h4>2. 特殊即中符号</h4>
+          <ul>
+            <li><strong>福气满满 (¥5)</strong>：刮出 <code>🧧</code> 立即获得该格标示奖金。</li>
+            <li><strong>好运十倍 (¥10)</strong>：刮出 <code>💰</code> 立即获得该格标示奖金的 <strong>2 倍</strong>！</li>
+            <li><strong>黄金宝藏 (¥20)</strong>：刮出 <code>👑</code> 立即获得该格标示奖金的 <strong>5 倍</strong>！</li>
+          </ul>
+        </div>
+        <div class="rule-block">
+          <h4>3. 快捷操作</h4>
+          <p>支持调整硬币笔触粗细；每块涂层刮开超过 <strong>66%</strong> 会自动清晰揭晓；也可以点击<strong>「一键全刮」</strong>直接开奖。余额不足时可随时点击顶部「+ 领币」领取免费虚拟币。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：历史战绩 -->
+  <div id="modal-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="history-title">📜 最近刮奖战绩（最多保留30条）</h3>
+        <button class="modal-close" data-close="modal-history" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="history-list" class="history-list">
+          <!-- 动态渲染 -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：自定义 DIY 刮刮乐 -->
+  <div id="modal-diy" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="diy-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="diy-title">🎨 制作专属自定义刮刮乐</h3>
+        <button class="modal-close" data-close="modal-diy" type="button" aria-label="关闭">✕</button>
+      </div>
+      <form id="diy-form" class="modal-body diy-form">
+        <p class="diy-intro">适合聚会抽奖、情侣互动或日常小惊喜！自定义卡免费生成，不消耗余额。</p>
+
+        <label class="form-field">
+          <span>卡片标题</span>
+          <input id="diy-input-title" type="text" maxlength="20" value="今日幸运盲盒" required />
+        </label>
+
+        <label class="form-field">
+          <span>刮开后的奖品内容</span>
+          <input id="diy-input-prize" type="text" maxlength="28" value="奶茶一杯 🧋" required />
+        </label>
+
+        <div class="preset-chips" id="diy-presets">
+          <!-- 动态填入常用奖品标签 -->
+        </div>
+
+        <label class="form-field">
+          <span>附言 / 祝福语（可选）</span>
+          <input id="diy-input-note" type="text" maxlength="40" value="凭此截图即时兑换！" />
+        </label>
+
+        <div class="diy-actions">
+          <button class="btn btn-secondary" data-close="modal-diy" type="button">取消</button>
+          <button class="btn btn-primary" type="submit">生成这张刮刮乐 ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/scratch-canvas.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>

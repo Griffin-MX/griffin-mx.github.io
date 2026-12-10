@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的账号 · 鲨鲨银行 (SHARK SHARK BANK)</title>
+  <link rel="stylesheet" href="css/bank.css" />
+</head>
+<body>
+  <div class="bank-shell">
+    <!-- 顶部银行导航栏 -->
+    <header class="bank-topbar">
+      <div class="bank-brand">
+        <!-- 鲨鲨银行定制 Logo -->
+        <svg class="shark-logo" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <defs>
+            <linearGradient id="sharkGradBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="55%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+            <linearGradient id="sharkGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#sharkGradBg)" stroke="url(#sharkGold)" stroke-width="2.5" />
+          <!-- 鲨鱼背鳍与波浪 -->
+          <path d="M18 40 C22 25, 31 15, 42 13 C37 22, 37 31, 45 39 Z" fill="#e0f2fe" />
+          <path d="M13 43 Q22 38 32 43 T51 43" fill="none" stroke="url(#sharkGold)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="47" cy="21" r="3" fill="url(#sharkGold)" />
+        </svg>
+        <div class="bank-brand-text">
+          <div class="bank-name-row">
+            <h1>鲨鲨银行</h1>
+            <span class="bank-vip-badge">PRIVATE WEALTH</span>
+          </div>
+          <p>SHARK SHARK BANK · 个人尊享财富中心</p>
+        </div>
+      </div>
+
+      <div class="bank-topbar-right">
+        <div class="bjt-clock-pill" title="利息按北京时间每日零点自动结算">
+          <span class="clock-dot"></span>
+          <span id="bjt-clock">北京时间：加载中...</span>
+        </div>
+
+        <div class="owner-pill">
+          <span class="owner-avatar">夏</span>
+          <div class="owner-meta">
+            <small>账户户主</small>
+            <strong id="owner-name">夏斯斯</strong>
+          </div>
+        </div>
+
+        <a class="btn-back-game" href="index.html">← 返回刮刮乐</a>
+      </div>
+    </header>
+
+    <!-- 总资产与核心卡片区 -->
+    <section class="hero-grid">
+      <!-- 左侧：总资产概览 -->
+      <div class="balance-hero-card">
+        <div class="hero-card-top">
+          <div>
+            <span class="hero-eyebrow">鲨鲨银行活期生息账户（人民币 CNY）</span>
+            <div class="balance-row">
+              <strong id="bank-total-balance" class="hero-balance">¥2,000,000.00</strong>
+              <button id="btn-toggle-eye" class="eye-btn" type="button" title="显示/隐藏金额" aria-label="显示或隐藏金额">
+                👁️
+              </button>
+            </div>
+          </div>
+          <div class="rate-pill">
+            <span>日利率（复利）</span>
+            <strong>万分之三 (0.03%)</strong>
+          </div>
+        </div>
+
+        <p class="hero-desc">
+          户主：<strong>夏斯斯</strong> · 自北京时间 <strong>2026年9月13日</strong> 起每日自动按前一日余额的
+          <strong>0.03%（万分之三）</strong> 计息入账，刮刮乐每次中奖奖金均实时转入本账户参与次日生息。
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span>初始开户本金</span>
+            <strong id="kpi-principal">¥2,000,000.00</strong>
+          </div>
+          <div class="kpi-box accent-gold">
+            <span>累计利息收益（<em id="kpi-days">0</em> 天）</span>
+            <strong id="kpi-total-interest">+¥0.00</strong>
+          </div>
+          <div class="kpi-box accent-emerald">
+            <span>刮刮乐累计奖金入账</span>
+            <strong id="kpi-scratch-won">+¥0.00</strong>
+          </div>
+          <div class="kpi-box accent-sky">
+            <span>今日已结 / 明日预计利息</span>
+            <strong id="kpi-today-next">+¥0.00 / +¥0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：我的双品牌银行卡展示（Mastercard 与 Visa 风格） -->
+      <div class="cards-showcase">
+        <div class="showcase-head">
+          <h2>💳 关联银行卡</h2>
+          <button id="btn-toggle-card-num" class="card-toggle-btn" type="button">显示完整卡号</button>
+        </div>
+
+        <div class="bank-cards-stack">
+          <!-- 卡 1：Mastercard 风格黑金卡 -->
+          <article class="credit-card card-master">
+            <div class="card-top">
+              <div class="card-bank-tag">
+                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+                  <path d="M9 20 C11 12, 16 7, 22 6 C19 11, 19 16, 23 20 Z" fill="#f8fafc" />
+                </svg>
+                <span>鲨鲨银行 · 黑金借记卡</span>
+              </div>
+              <!-- 非接 NFC 图标 -->
+              <svg class="nfc-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M6 17a7 7 0 0 0 0-10M10 19a10 10 0 0 0 0-14M14 21a13 13 0 0 0 0-18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="card-chip-row">
+              <!-- EMV 芯片图标 -->
+              <svg class="emv-chip" viewBox="0 0 44 32" width="42" height="30" aria-hidden="true">
+                <rect x="1" y="1" width="42" height="30" rx="5" fill="#eab308" stroke="#fef08a" stroke-width="1.2" />
+                <path d="M1 11 H15 M1 21 H15 M29 11 H43 M29 21 H43 M15 1 V31 M29 1 V31" stroke="#854d0e" stroke-width="1.2" fill="none" />
+              </svg>
+              <span class="card-tier-label">WORLD BLACK</span>
+            </div>
+
+            <div class="card-number" data-masked="5388  ••••  ••••  0913" data-full="5388  8866  2026  0913">
+              5388  ••••  ••••  0913
+            </div>
+
+            <div class="card-bottom">
+              <div>
+                <small>CARD HOLDER</small>
+                <strong>夏斯斯 XIA SISI</strong>
+              </div>
+              <div>
+                <small>VALID THRU</small>
+                <strong>09/31</strong>
+              </div>
+              <!-- 类 Mastercard 双圆交叠图标 -->
+              <div class="network-logo master-logo" title="Mastercard 风格万事达标识">
+                <svg viewBox="0 0 64 40" width="56" height="34" aria-label="Mastercard 风格银行卡图标">
+                  <circle cx="22" cy="20" r="15" fill="#eb001b" />
+                  <circle cx="42" cy="20" r="15" fill="#f79e1b" fill-opacity="0.92" />
+                  <path d="M32 8.7 A15 15 0 0 1 32 31.3 A15 15 0 0 1 32 8.7 Z" fill="#ff5f00" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- 卡 2：Visa 风格海洋白金卡 -->
+          <article class="credit-card card-visa">
+            <div class="card-top">
+              <div class="card-bank-tag">
+                <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                  <circle cx="16" cy="16" r="15" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5" />
+                  <path d="M9 20 C11 12, 16 7, 22 6 C19 11, 19 16, 23 20 Z" fill="#e0f2fe" />
+                </svg>
+                <span>鲨鲨银行 · 海洋白金卡</span>
+              </div>
+              <svg class="nfc-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M6 17a7 7 0 0 0 0-10M10 19a10 10 0 0 0 0-14M14 21a13 13 0 0 0 0-18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="card-chip-row">
+              <svg class="emv-chip" viewBox="0 0 44 32" width="42" height="30" aria-hidden="true">
+                <rect x="1" y="1" width="42" height="30" rx="5" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2" />
+                <path d="M1 11 H15 M1 21 H15 M29 11 H43 M29 21 H43 M15 1 V31 M29 1 V31" stroke="#475569" stroke-width="1.2" fill="none" />
+              </svg>
+              <span class="card-tier-label">PLATINUM DEBIT</span>
+            </div>
+
+            <div class="card-number" data-masked="4288  ••••  ••••  8866" data-full="4288  6699  2026  8866">
+              4288  ••••  ••••  8866
+            </div>
+
+            <div class="card-bottom">
+              <div>
+                <small>CARD HOLDER</small>
+                <strong>夏斯斯 XIA SISI</strong>
+              </div>
+              <div>
+                <small>VALID THRU</small>
+                <strong>12/30</strong>
+              </div>
+              <!-- 类 Visa 经典斜体双色徽标 -->
+              <div class="network-logo visa-logo" title="Visa 风格维萨标识">
+                <svg viewBox="0 0 88 32" width="68" height="26" aria-label="Visa 风格银行卡图标">
+                  <rect x="1" y="1" width="86" height="30" rx="6" fill="#ffffff" fill-opacity="0.96" />
+                  <path d="M10 9 L19 9 L16 14 Z" fill="#f59e0b" />
+                  <text x="46" y="23" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-style="italic" font-weight="900" font-size="18" letter-spacing="1.2" fill="#1a1f71">VISA</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 趋势图表与收益面板 -->
+    <section class="panel chart-panel">
+      <div class="panel-header">
+        <div>
+          <h2>📈 资产与每日利息增长趋势（2026-09-13 起）</h2>
+          <p class="panel-sub">展示每日结息后的账户余额与单日利息变化</p>
+        </div>
+        <div id="chart-summary-pill" class="chart-summary-pill">计息区间：--</div>
+      </div>
+      <div id="interest-chart-wrap" class="chart-wrap">
+        <!-- 由 account.js 动态绘制 SVG 折线图 -->
+      </div>
+    </section>
+
+    <!-- 每日利息明细 & 账户流水切换区 -->
+    <section class="panel ledger-panel">
+      <div class="ledger-tabs-bar">
+        <div class="tabs-group" role="tablist">
+          <button id="tab-btn-interest" class="tab-btn active" type="button" role="tab" aria-selected="true">
+            💰 每日利息明细（9月13日起）
+          </button>
+          <button id="tab-btn-transactions" class="tab-btn" type="button" role="tab" aria-selected="false">
+            🧾 账户收支流水（含刮刮乐奖金）
+          </button>
+        </div>
+
+        <div id="interest-filters" class="filter-controls">
+          <select id="filter-month" aria-label="按月份筛选">
+            <option value="all">全部月份</option>
+          </select>
+          <input id="filter-date" type="search" placeholder="搜索日期 如 2026-09-13" aria-label="按日期搜索" />
+          <button id="btn-sort-order" class="sort-btn" type="button">排序：最新优先 ↓</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 每日利息表格 -->
+      <div id="panel-interest" class="table-wrap">
+        <table class="bank-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>计息日期（北京时间）</th>
+              <th>前一日余额（计息基数）</th>
+              <th>日利率</th>
+              <th>当日获得利息</th>
+              <th>计息后余额</th>
+            </tr>
+          </thead>
+          <tbody id="interest-tbody">
+            <!-- 动态填充 -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2: 账户收支流水 -->
+      <div id="panel-transactions" class="table-wrap hidden">
+        <table class="bank-table">
+          <thead>
+            <tr>
+              <th>交易时间（北京时间）</th>
+              <th>交易类型</th>
+              <th>摘要说明</th>
+              <th>变动金额</th>
+              <th>交易后余额</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody">
+            <!-- 动态填充 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/account.js"></script>
+</body>
+</html>
